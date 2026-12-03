@@ -10,9 +10,9 @@
     "notes": "PC Gateway V2611.3 更新：\n1. 修復升級殘留舊版 _internal 套件導致開啟 AI/Discord Bot 出現 orjson 閃退之問題，並隔離 Discord 啟動異常\n2. 重寫 Crash Guard Watchdog 為零外部依賴原生監控（不依賴 psutil），確保閃退必自動重啟\n3. 永久固定執行檔名稱為 IOT_Gateway.exe，後續自動更新不再重複跳出 Windows 防火牆許可通知"
   },
   "app": {
-    "version": "2610.3",
-    "url": "https://github.com/RG7721/esp32-ota-releases/releases/download/v2610.3/app-release.apk",
-    "notes": "手機 App V2610.3 更新：\n1. 修復區網/雲端切換與舊版 Gateway 相容問題，解決電力頁跳出斷線或無資料\n2. 歷史能耗架構升級（On-Demand 反查＋本地快取，零多餘雲端請求）\n3. 支援離線與 Gateway 關機快取永久保留顯示\n4. 新增巡塘人為觀察紀錄與智慧週報三方交叉診斷支援",
+    "version": "2612.0",
+    "url": "https://github.com/RG7721/esp32-ota-releases/releases/download/v2612.0/app-release.apk",
+    "notes": "手機 App V2612.0 全面體質與安全升級：\n1. 修復離區網切雲端後舊電壓覆蓋（停電 0V 不再誤顯示 220V）、WS 格式相容與登出重登即時監聽修復\n2. 修復 PC 後台同步設定覆蓋進階欄位與 60Hz 無限重連迴圈、AI 排程相容與跨日用電歸零防複算\n3. 強化語音否定句攔截與單通道優先防護、FCM 登出移除與自動登入註冊、OTA HTTPS 憑證校驗\n4. 修復 mDNS VPN Socket 洩漏、Port 5000 誤判、群組管理復活與多帳號本地隔離",
     "force": false
   },
   "version": "1.4.0",
