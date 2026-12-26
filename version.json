@@ -5,14 +5,14 @@
     "notes": "ESP32 韌體 V2609.1 更新：\n1. RS485 緩衝延遲增至 30ms，消除電壓寄存器通訊衝突\n2. 新增電壓讀取成功驗證，防止通訊異常時發送全零數據覆蓋雲端\n3. 支援停電(0V)狀態正常回報與診斷"
   },
   "gateway": {
-    "version": "2611.3",
-    "url": "https://github.com/RG7721/esp32-ota-releases/releases/download/v2611.3/IoT_Gateway_Setup.exe",
-    "notes": "PC Gateway V2611.3 更新：\n1. 修復升級殘留舊版 _internal 套件導致開啟 AI/Discord Bot 出現 orjson 閃退之問題，並隔離 Discord 啟動異常\n2. 重寫 Crash Guard Watchdog 為零外部依賴原生監控（不依賴 psutil），確保閃退必自動重啟\n3. 永久固定執行檔名稱為 IOT_Gateway.exe，後續自動更新不再重複跳出 Windows 防火牆許可通知"
+    "version": "2612.2",
+    "url": "https://github.com/RG7721/esp32-ota-releases/releases/download/v2612.2/IoT_Gateway_Setup.exe",
+    "notes": "PC Gateway V2612.2 階段性大更新：\n1. 區網安全升級 (lan_token_v2)：HTTP API 與 WebSocket 改採獨立 256-bit 安全金鑰與匿名指紋 uid_hash，移除萬用 CORS，新增 5 秒 WS 認證逾時與一鍵重設金鑰\n2. 雙檔日誌瘦身 (60MB→6.1MB)、敏感憑證自動遮罩、全域異常攔截與「自動上傳錯誤報告」開關（預設關閉）\n3. 資料庫與 AI 知識庫統一遷移至 USER_DATA_PATH，新增一鍵 ZIP 熱備份／安全還原與停電 0V 防護\n4. 訂閱 ESP32 LWT，維持 60 秒離線門檻與 5 分鐘防洗版冷卻、補齊離線手機 FCM 推播，新增 Wi-Fi 頻繁閃斷與硬體異常重啟預警\n5. 統一精簡 Discord 卡片樣式與 2 秒批次彙整"
   },
   "app": {
-    "version": "2612.1",
-    "url": "https://github.com/RG7721/esp32-ota-releases/releases/download/v2612.1/app-release.apk",
-    "notes": "手機 App V2612.1 純雲端監聽穩定性熱修復：\n1. 修復 Android firebase_database 12.1.0 同路徑多條 onChild* 監聽於同毫秒碰撞導致數據更新後變「未連線／無數據」與 Power「斷線」問題，改為每路徑單一 onValue 即時監聽\n2. 修復 Firebase 單節點錯誤連坐取消全部監聽並封鎖下拉刷新之問題，fetchOnce 改為三節點獨立容錯\n3. 修復 MonitorRepositoryImpl 串流於監聽歸零重訂閱（如切換 Power 分頁）後斷流，並優化 connectionManagerProvider UID 選擇器",
+    "version": "2612.2",
+    "url": "https://github.com/RG7721/esp32-ota-releases/releases/download/v2612.2/app-release.apk",
+    "notes": "手機 App V2612.2 安全與診斷升級：\n1. 區網直連升級為獨立 256-bit 安全金鑰 (lan_token_v2) 與匿名指紋 uid_hash，自動雲端同步並支援離線加密快取\n2. 新增跨平台錯誤收集（APK／PWA 通用）、設定頁「自動上傳錯誤報告」開關（預設關閉）與「錯誤紀錄與診斷」一鍵複製介面\n3. 清除全專案靜態分析警告並通過 45 項單元與 Widget 回歸測試",
     "force": false
   },
   "version": "1.4.0",
